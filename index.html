@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Césio-137 — O Maior Acidente Radiológico do Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --bg:       #080C14;
+    --surf:     #0D1523;
+    --card:     #121A2A;
+    --card2:    #172030;
+    --blu:      #1E8FFF;
+    --blu-b:    #00C2FF;
+    --glow:     rgba(0,194,255,0.18);
+    --glow-s:   rgba(0,194,255,0.45);
+    --txt:      #DDE8F5;
+    --txt-m:    #6E8BB0;
+    --txt-d:    #354E6B;
+    --danger:   #FF4040;
+    --border:   rgba(30,143,255,0.14);
+    --border-b: rgba(0,194,255,0.38);
+  }
+
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--txt); font-family:'Inter',sans-serif; overflow-x:hidden; }
+
+  /* ——— NAV ——— */
+  nav {
+    position:sticky; top:0; z-index:999;
+    background:rgba(8,12,20,0.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 64px; height:62px;
+  }
+  .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .nav-sym  { font-size:22px; color:var(--blu-b); filter:drop-shadow(0 0 8px var(--blu-b)); }
+  .nav-name { font-family:'Space Mono',monospace; font-size:13px; font-weight:700;
+              color:var(--txt); letter-spacing:2px; }
+  .nav-name span { color:var(--blu-b); }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a { color:var(--txt-m); text-decoration:none; font-size:12.5px; letter-spacing:.4px;
+                 transition:color .2s; }
+  .nav-links a:hover { color:var(--blu-b); }
+  .nav-badge { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1.5px;
+               border:1px solid var(--border-b); color:var(--blu-b);
+               padding:4px 12px; border-radius:2px; background:rgba(0,194,255,.06); }
+
+  /* ——— HERO ——— */
+  .hero {
+    position:relative; min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    background: radial-gradient(ellipse 90% 70% at 50% 40%, rgba(0,60,140,.18) 0%, transparent 65%),
+                radial-gradient(ellipse 40% 35% at 50% 45%, rgba(0,130,220,.1) 0%, transparent 55%),
+                var(--bg);
+  }
+  .hero-rings {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-48%);
+    pointer-events:none;
+  }
+  .hero-ring {
+    position:absolute; border-radius:50%; border:1px solid;
+    top:50%; left:50%; transform:translate(-50%,-50%);
+  }
+  .r1 { width:700px; height:700px; border-color:rgba(0,194,255,.07); }
+  .r2 { width:500px; height:500px; border-color:rgba(0,194,255,.1); }
+  .r3 { width:300px; height:300px; border-color:rgba(0,194,255,.14); }
+
+  .hero-city {
+    position:absolute; bottom:0; left:0; right:0; width:100%;
+    opacity:.12; pointer-events:none;
+  }
+
+  /* cesium source glow */
+  .src-glow {
+    position:absolute; top:46%; left:50%;
+    transform:translate(-50%,-50%);
+    width:220px; height:220px; pointer-events:none;
+  }
+
+  .hero-inner {
+    position:relative; z-index:10;
+    text-align:center; max-width:920px;
+    padding:130px 40px 160px;
+  }
+  .h-eye {
+    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:5px;
+    color:var(--blu-b); text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; justify-content:center; gap:18px;
+  }
+  .h-eye::before, .h-eye::after {
+    content:''; width:44px; height:1px;
+    background:linear-gradient(90deg,transparent,var(--blu-b));
+  }
+  .h-eye::after { background:linear-gradient(90deg,var(--blu-b),transparent); }
+
+  .h-title {
+    font-family:'Playfair Display',serif; font-size:82px; font-weight:900;
+    line-height:1; color:var(--txt); margin-bottom:6px; letter-spacing:-2px;
+  }
+  .h-title span { color:var(--blu-b); text-shadow:0 0 50px rgba(0,194,255,.55); }
+
+  .h-sub {
+    font-family:'Playfair Display',serif; font-size:26px; font-style:italic;
+    color:var(--txt-m); margin-bottom:28px; font-weight:700;
+  }
+  .h-rule {
+    width:72px; height:2px; margin:28px auto;
+    background:linear-gradient(90deg,transparent,var(--blu-b),transparent);
+  }
+  .h-desc {
+    font-size:16.5px; color:var(--txt-m); font-weight:300; line-height:1.85;
+    max-width:600px; margin:0 auto 52px;
+  }
+  .h-stats {
+    display:flex; gap:0; justify-content:center; align-items:stretch;
+  }
+  .h-stat { padding:0 48px; text-align:center; }
+  .h-stat-n {
+    font-family:'Space Mono',monospace; font-size:42px; font-weight:700;
+    color:var(--blu-b); text-shadow:0 0 22px rgba(0,194,255,.4);
+    display:block; line-height:1.1;
+  }
+  .h-stat-n.red { color:var(--danger); text-shadow:0 0 22px rgba(255,64,64,.4); }
+  .h-stat-l {
+    font-size:11px; letter-spacing:2px; color:var(--txt-d);
+    text-transform:uppercase; margin-top:6px;
+  }
+  .h-sep { width:1px; background:var(--border); align-self:stretch; margin:8px 0; }
+
+  .scroll-hint {
+    position:absolute; bottom:38px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px;
+    color:var(--txt-d); text-transform:uppercase;
+  }
+  .scroll-line { width:1px; height:38px;
+    background:linear-gradient(to bottom,var(--blu-b),transparent); opacity:.35; }
+
+  /* ——— DIVIDERS ——— */
+  .divider { width:100%; height:1px;
+    background:linear-gradient(90deg,transparent,var(--border-b),transparent); }
+  .spacer { padding:96px 80px; }
+
+  /* ——— SECTION HEADER ——— */
+  .sec-wrap { max-width:1200px; margin:0 auto; padding:96px 80px; }
+  .sec-eye {
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:4px;
+    color:var(--blu-b); text-transform:uppercase; margin-bottom:14px; opacity:.85;
+  }
+  .sec-title {
+    font-family:'Playfair Display',serif; font-size:44px; font-weight:900;
+    color:var(--txt); margin-bottom:56px; line-height:1.15;
+  }
+  .sec-title span { color:var(--blu-b); }
+
+  /* ——— O QUE ACONTECEU ——— */
+  .acc-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .acc-text p { color:var(--txt-m); margin-bottom:20px; font-size:15.5px; line-height:1.85; }
+  .acc-text p strong { color:var(--txt); font-weight:600; }
+  .acc-pull {
+    border-left:3px solid var(--blu-b); padding:20px 24px;
+    background:rgba(0,194,255,.05); border-radius:0 4px 4px 0; margin-top:32px;
+  }
+  .acc-pull p {
+    font-style:italic; font-size:16.5px !important; color:var(--txt) !important;
+    margin:0 !important;
+  }
+
+  /* ——— TIMELINE ——— */
+  .tl-wrap { background:var(--surf); }
+  .tl-inner { max-width:1200px; margin:0 auto; padding:96px 80px; }
+  .tl-track { position:relative; margin-top:64px; }
+  .tl-rail {
+    position:absolute; top:20px; left:0; right:0; height:2px;
+    background:linear-gradient(90deg,transparent 0%,var(--blu) 8%,var(--blu) 92%,transparent 100%);
+    opacity:.25;
+  }
+  .tl-items { display:flex; justify-content:space-between; position:relative; }
+  .tl-item { flex:1; padding-top:56px; padding-right:12px; position:relative; text-align:center; }
+  .tl-dot {
+    position:absolute; top:12px; left:50%; transform:translateX(-50%);
+    width:18px; height:18px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--blu);
+    box-shadow:0 0 10px rgba(30,143,255,.4); z-index:1;
+  }
+  .tl-item.hot .tl-dot {
+    background:var(--blu-b);
+    border-color:var(--blu-b);
+    box-shadow:0 0 18px rgba(0,194,255,.7);
+  }
+  .tl-date {
+    font-family:'Space Mono',monospace; font-size:10px; color:var(--blu-b);
+    letter-spacing:1.5px; margin-bottom:10px;
+  }
+  .tl-ev { font-size:12.5px; color:var(--txt-m); line-height:1.55; }
+  .tl-ev strong { color:var(--txt); display:block; font-size:13.5px; margin-bottom:4px; }
+
+  /* ——— VICTIMS ——— */
+  .vc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:0; }
+  .vc-card {
+    background:var(--card); border:1px solid var(--border); border-radius:4px;
+    padding:32px 22px; text-align:center;
+    transition:border-color .25s;
+  }
+  .vc-card:hover { border-color:var(--border-b); }
+  .vc-n {
+    font-family:'Space Mono',monospace; font-size:52px; font-weight:700;
+    color:var(--blu-b); text-shadow:0 0 22px rgba(0,194,255,.3);
+    display:block; line-height:1; margin-bottom:10px;
+  }
+  .vc-n.red { color:var(--danger); text-shadow:0 0 22px rgba(255,64,64,.3); }
+  .vc-lbl {
+    font-size:11px; letter-spacing:1.8px; color:var(--txt-m);
+    text-transform:uppercase; margin-bottom:16px;
+  }
+  .vc-det { font-size:12.5px; color:var(--txt-d); line-height:1.65; }
+
+  /* profiles */
+  .vc-profiles { margin-top:64px; }
+  .vc-profiles h3 {
+    font-family:'Playfair Display',serif; font-size:26px; color:var(--txt);
+    margin-bottom:32px;
+  }
+  .vc-prof-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .vc-prof {
+    background:var(--card); border:1px solid var(--border); border-radius:4px;
+    padding:26px 22px;
+  }
+  .vc-av {
+    width:46px; height:46px; border-radius:50%;
+    background:linear-gradient(135deg,var(--surf),var(--card2));
+    border:1.5px solid var(--border-b); margin-bottom:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px;
+  }
+  .vc-name { font-size:14.5px; font-weight:600; color:var(--txt); margin-bottom:4px; }
+  .vc-age {
+    font-family:'Space Mono',monospace; font-size:10px;
+    color:var(--blu-b); margin-bottom:12px; letter-spacing:1px;
+  }
+  .vc-story { font-size:12.5px; color:var(--txt-m); line-height:1.65; }
+
+  /* ——— CONTAMINATION ——— */
+  .ct-wrap { background:var(--surf); }
+  .ct-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+  .map-box {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:4px; padding:22px; display:flex; flex-direction:column;
+  }
+  .map-hdr {
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px;
+    color:var(--blu-b); margin-bottom:14px; text-transform:uppercase;
+  }
+  .ct-bars { display:flex; flex-direction:column; gap:22px; }
+  .bar-row { display:flex; flex-direction:column; gap:8px; }
+  .bar-hdr { display:flex; justify-content:space-between; }
+  .bar-lbl { font-size:13.5px; color:var(--txt); }
+  .bar-val { font-family:'Space Mono',monospace; font-size:13px; color:var(--blu-b); }
+  .bar-track { height:4px; background:var(--card); border-radius:2px; overflow:hidden; }
+  .bar-fill { height:100%; background:linear-gradient(90deg,var(--blu),var(--blu-b)); border-radius:2px; }
+  .bar-fill.red { background:linear-gradient(90deg,#ff6b6b,var(--danger)); }
+  .ct-alert {
+    margin-top:28px; padding:22px;
+    background:rgba(255,64,64,.05); border:1px solid rgba(255,64,64,.2); border-radius:4px;
+  }
+  .ct-alert-tag {
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px;
+    color:#FF8888; margin-bottom:8px; text-transform:uppercase;
+  }
+  .ct-alert-n {
+    font-family:'Space Mono',monospace; font-size:32px; font-weight:700;
+    color:var(--danger);
+  }
+  .ct-alert-sub { font-size:12.5px; color:var(--txt-m); margin-top:4px; line-height:1.6; }
+
+  /* ——— CONSEQUENCES ——— */
+  .co-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .co-card {
+    background:var(--card); border:1px solid var(--border); border-radius:4px;
+    padding:32px 24px; position:relative; overflow:hidden;
+  }
+  .co-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg,var(--blu),var(--blu-b));
+  }
+  .co-ico { font-size:28px; margin-bottom:14px; }
+  .co-ttl { font-family:'Playfair Display',serif; font-size:17.5px; color:var(--txt); margin-bottom:10px; }
+  .co-txt { font-size:13.5px; color:var(--txt-m); line-height:1.72; }
+
+  /* ——— CURIOSIDADES ——— */
+  .cu-wrap { background:var(--surf); }
+  .cu-grid { display:grid; grid-template-columns:1fr 1fr; gap:44px; }
+  .cu-item { display:flex; gap:22px; align-items:start; }
+  .cu-num {
+    font-family:'Space Mono',monospace; font-size:44px; font-weight:700;
+    color:rgba(0,194,255,.12); line-height:1; flex-shrink:0; width:62px;
+  }
+  .cu-h4 { font-family:'Playfair Display',serif; font-size:17px; color:var(--txt); margin-bottom:8px; }
+  .cu-p { font-size:13.5px; color:var(--txt-m); line-height:1.75; }
+  .cu-p strong { color:var(--txt); }
+
+  /* ——— REFERENCES ——— */
+  .ref-list { list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .ref-item {
+    display:flex; gap:20px; align-items:start; padding:20px 24px;
+    background:var(--card); border:1px solid var(--border); border-radius:4px;
+  }
+  .ref-num { font-family:'Space Mono',monospace; font-size:11px; color:var(--blu-b); flex-shrink:0; padding-top:2px; }
+  .ref-txt { font-size:13.5px; color:var(--txt-m); line-height:1.65; }
+  .ref-txt strong { color:var(--txt); }
+
+  /* ——— FOOTER ——— */
+  .footer-wrap { background:var(--bg); border-top:1px solid var(--border); padding:72px 80px; }
+  .footer-inner { max-width:1200px; margin:0 auto; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; margin-bottom:48px; }
+  .footer-brand h3 { font-family:'Playfair Display',serif; font-size:20px; color:var(--txt); margin-bottom:12px; }
+  .footer-brand p { font-size:13.5px; color:var(--txt-d); line-height:1.75; max-width:300px; }
+  .footer-col h4 { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2.5px;
+                   color:var(--blu-b); text-transform:uppercase; margin-bottom:20px; }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:11px; }
+  .footer-col li { font-size:13px; color:var(--txt-d); }
+  .footer-bottom {
+    border-top:1px solid var(--border); padding-top:30px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .footer-cr { font-size:12.5px; color:var(--txt-d); }
+  .footer-cr span { color:var(--blu-b); }
+  .footer-tag { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--txt-d); }
+  .footer-sym { font-size:22px; color:var(--blu-b); opacity:.3; }
+
+  /* ——— GOSMA RADIOATIVA ——— */
+  .acc-slime-wrap {
+    position:relative;
+  }
+  .acc-slime-bg {
+    position:absolute;
+    pointer-events:none;
+    z-index:0;
+    opacity:0;
+    animation: slime-appear 2.2s ease-out 0.4s forwards;
+  }
+  @keyframes slime-appear {
+    0%   { opacity:0; transform: scale(0.7) translateY(20px); }
+    60%  { opacity:1; transform: scale(1.04) translateY(-4px); }
+    100% { opacity:1; transform: scale(1) translateY(0); }
+  }
+  .acc-slime-bg.top-right {
+    top: -30px; right: -40px; width: 320px; height: 260px;
+  }
+  .acc-slime-bg.bottom-left {
+    bottom: -20px; left: -30px; width: 200px; height: 170px;
+    animation-delay: 0.9s;
+    opacity:0;
+  }
+  .acc-text, .acc-pull { position:relative; z-index:1; }
+
+  /* ——— MOBILE RESPONSIVENESS ——— */
+  @media (max-width: 900px) {
+    nav {
+      padding: 0 20px;
+      height: auto;
+      min-height: 56px;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .nav-links { display: none; }
+    .nav-badge { font-size: 9px; padding: 3px 8px; }
+
+    .hero-inner {
+      padding: 100px 24px 120px;
+      max-width: 100%;
+    }
+    .h-title { font-size: 52px; letter-spacing: -1px; }
+    .h-sub { font-size: 17px; }
+    .h-desc { font-size: 14px; }
+    .h-stats {
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+    .h-stat { padding: 0 14px; }
+    .h-stat-n { font-size: 28px; }
+    .h-sep { display: none; }
+
+    .hero-ring.r1 { width: 340px; height: 340px; }
+    .hero-ring.r2 { width: 240px; height: 240px; }
+    .hero-ring.r3 { width: 150px; height: 150px; }
+
+    .sec-wrap { padding: 60px 20px; }
+    .sec-title { font-size: 30px; margin-bottom: 36px; }
+
+    /* O que aconteceu */
+    .acc-grid { grid-template-columns: 1fr; gap: 40px; }
+    .acc-text p { font-size: 14px; }
+    .acc-slime-bg.top-right { width: 200px; height: 160px; top: -10px; right: -10px; }
+    .acc-slime-bg.bottom-left { display: none; }
+
+    /* Timeline */
+    .tl-inner { padding: 60px 20px; }
+    .tl-items { flex-direction: column; gap: 0; }
+    .tl-rail {
+      top: 0; bottom: 0; left: 18px; right: auto;
+      width: 2px; height: auto;
+      background: linear-gradient(to bottom, transparent 0%, var(--blu) 8%, var(--blu) 92%, transparent 100%);
+    }
+    .tl-item {
+      padding-top: 0;
+      padding-left: 52px;
+      padding-bottom: 32px;
+      text-align: left;
+      flex: none;
+    }
+    .tl-dot {
+      top: 2px; left: 10px;
+      transform: none;
+    }
+
+    /* Vítimas */
+    .vc-grid { grid-template-columns: 1fr 1fr; }
+    .vc-prof-grid { grid-template-columns: 1fr 1fr; }
+    .vc-n { font-size: 36px; }
+
+    /* Contaminação */
+    .ct-grid { grid-template-columns: 1fr; gap: 36px; }
+
+    /* Consequências */
+    .co-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Curiosidades */
+    .cu-grid { grid-template-columns: 1fr; gap: 32px; }
+
+    /* Footer */
+    .footer-wrap { padding: 48px 20px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
+  }
+
+  @media (max-width: 540px) {
+    .h-title { font-size: 38px; }
+    .h-sub { font-size: 14px; }
+    .h-stat-n { font-size: 24px; }
+    .vc-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .vc-prof-grid { grid-template-columns: 1fr; }
+    .co-grid { grid-template-columns: 1fr; }
+    .tl-ev { font-size: 12px; }
+    .sec-title { font-size: 26px; }
+    .vc-n { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-sym">☢</span>
+    <span class="nav-name">CS<span>-137</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#aconteceu">O que aconteceu?</a></li>
+    <li><a href="#timeline">Linha do Tempo</a></li>
+    <li><a href="#vitimas">As Vítimas</a></li>
+    <li><a href="#contaminacao">Contaminação</a></li>
+    <li><a href="#consequencias">Consequências</a></li>
+    <li><a href="#curiosidades">Curiosidades</a></li>
+    <li><a href="#referencias">Referências</a></li>
+  </ul>
+  <div class="nav-badge">Circuito De Ideias · Elite 2026</div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+
+  <!-- decorative rings -->
+  <div class="hero-rings">
+    <div class="hero-ring r1"></div>
+    <div class="hero-ring r2"></div>
+    <div class="hero-ring r3"></div>
+  </div>
+
+  <!-- city silhouette -->
+  <svg class="hero-city" viewBox="0 0 1440 260" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,260 L0,200 L30,200 L30,180 L55,180 L55,155 L75,155 L75,175 L95,175
+             L95,145 L115,145 L115,125 L135,125 L135,105 L155,105 L155,120 L175,120
+             L175,140 L195,140 L195,110 L215,110 L215,85  L235,85  L235,65  L255,65
+             L255,85  L275,85  L275,110 L295,110 L295,90  L315,90  L315,70  L335,70
+             L335,50  L355,50  L355,70  L375,70  L375,90  L395,90  L395,70  L415,70
+             L415,50  L435,50  L435,30  L455,30  L455,10  L475,10  L475,30  L495,30
+             L495,50  L515,50  L515,70  L535,70  L535,90  L555,90  L555,70  L575,70
+             L575,50  L595,50  L595,70  L615,70  L615,90  L635,90  L635,110 L655,110
+             L655,130 L675,130 L675,110 L695,110 L695,90  L715,90  L715,70  L735,70
+             L735,90  L755,90  L755,110 L775,110 L775,130 L795,130 L795,150 L815,150
+             L815,130 L835,130 L835,110 L855,110 L855,130 L875,130 L875,150 L895,150
+             L895,170 L915,170 L915,150 L935,150 L935,130 L955,130 L955,150 L975,150
+             L975,170 L995,170 L995,190 L1015,190 L1015,170 L1035,170 L1035,190
+             L1055,190 L1055,210 L1075,210 L1075,190 L1095,190 L1095,210 L1115,210
+             L1115,190 L1135,190 L1135,210 L1155,210 L1155,225 L1175,225 L1175,210
+             L1195,210 L1195,225 L1215,225 L1215,240 L1235,240 L1235,225 L1255,225
+             L1255,240 L1275,240 L1275,255 L1295,255 L1295,240 L1315,240 L1315,255
+             L1340,255 L1340,260 L1440,260 Z"
+          fill="#152844"/>
+  </svg>
+
+  <!-- cesium glow source -->
+  <svg class="src-glow" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sg1" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="#00C2FF" stop-opacity=".55"/>
+        <stop offset="35%"  stop-color="#0070CC" stop-opacity=".18"/>
+        <stop offset="100%" stop-color="#0040AA" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="sg2" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"  stop-color="#AAEEFF" stop-opacity=".95"/>
+        <stop offset="70%" stop-color="#00C2FF" stop-opacity=".6"/>
+        <stop offset="100%" stop-color="#0066CC" stop-opacity=".2"/>
+      </radialGradient>
+      <filter id="gb"><feGaussianBlur stdDeviation="10"/></filter>
+      <filter id="gm">
+        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <!-- ambient glow -->
+    <circle cx="110" cy="110" r="95" fill="url(#sg1)" filter="url(#gb)"/>
+    <!-- inner luminescence -->
+    <ellipse cx="110" cy="110" rx="28" ry="32" fill="url(#sg2)" filter="url(#gm)"/>
+    <ellipse cx="110" cy="104" rx="10" ry="13" fill="#D8F8FF" opacity=".85"/>
+    <ellipse cx="110" cy="100" rx="4"  ry="5"  fill="white"   opacity=".9"/>
+    <!-- radiation spokes -->
+    <g stroke="#00C2FF" stroke-width="1" opacity=".28">
+      <line x1="110" y1="78"  x2="110" y2="14"/>
+      <line x1="110" y1="142" x2="110" y2="206"/>
+      <line x1="78"  y1="110" x2="14"  y2="110"/>
+      <line x1="142" y1="110" x2="206" y2="110"/>
+      <line x1="88"  y1="88"  x2="44"  y2="44"/>
+      <line x1="132" y1="132" x2="176" y2="176"/>
+      <line x1="132" y1="88"  x2="176" y2="44"/>
+      <line x1="88"  y1="132" x2="44"  y2="176"/>
+    </g>
+    <!-- micro particles -->
+    <circle cx="68"  cy="72"  r="2" fill="#60DDFF" opacity=".5"/>
+    <circle cx="158" cy="155" r="1.5" fill="#60DDFF" opacity=".4"/>
+    <circle cx="152" cy="70"  r="1.5" fill="#60DDFF" opacity=".35"/>
+    <circle cx="65"  cy="148" r="2" fill="#60DDFF" opacity=".45"/>
+  </svg>
+
+  <!-- main content -->
+  <div class="hero-inner">
+    <div class="h-eye">Goiânia, Brasil &nbsp;✦&nbsp; Setembro de 1987</div>
+    <h1 class="h-title">Césio<span>-137</span></h1>
+    <div class="h-sub">O Maior Acidente Radiológico do Brasil</div>
+    <div class="h-rule"></div>
+    <p class="h-desc">
+      Uma cápsula esquecida em um hospital abandonado desencadeou a maior tragédia
+      radiológica da história brasileira. O brilho azul que encantou os moradores
+      de Goiânia era, na verdade, um sinal silencioso de destruição.
+    </p>
+
+    <div class="h-stats">
+      <div class="h-stat">
+        <span class="h-stat-n red">4</span>
+        <div class="h-stat-l">Mortos</div>
+      </div>
+      <div class="h-sep"></div>
+      <div class="h-stat">
+        <span class="h-stat-n">249</span>
+        <div class="h-stat-l">Contaminados</div>
+      </div>
+      <div class="h-sep"></div>
+      <div class="h-stat">
+        <span class="h-stat-n">112K+</span>
+        <div class="h-stat-l">Examinados</div>
+      </div>
+      <div class="h-sep"></div>
+      <div class="h-stat">
+        <span class="h-stat-n">7</span>
+        <div class="h-stat-l">Locais afetados</div>
+      </div>
+      <div class="h-sep"></div>
+      <div class="h-stat">
+        <span class="h-stat-n" style="font-size:32px">INES 5</span>
+        <div class="h-stat-l">Classificação</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Rolar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ O QUE ACONTECEU ═══════════════════ -->
+<div id="aconteceu">
+<div class="sec-wrap">
+  <div class="sec-eye">Contexto Histórico</div>
+  <h2 class="sec-title">O que <span>aconteceu?</span></h2>
+
+  <div class="acc-grid">
+    <div class="acc-text acc-slime-wrap">
+
+      <!-- gosma radioativa decorativa de fundo -->
+      <svg class="acc-slime-bg top-right" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="slime1" cx="55%" cy="40%" r="55%">
+            <stop offset="0%"   stop-color="#00FF88" stop-opacity=".22"/>
+            <stop offset="45%"  stop-color="#00CC55" stop-opacity=".10"/>
+            <stop offset="100%" stop-color="#004422" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="sf1"><feGaussianBlur stdDeviation="8"/></filter>
+          <filter id="sf2"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <!-- blob principal -->
+        <path d="M220,18 C248,8 288,28 302,58 C318,92 305,130 278,152
+                 C258,168 230,172 205,185 C182,197 165,218 142,222
+                 C110,228 78,210 64,188 C50,166 58,138 72,116
+                 C84,97 100,84 116,68 C140,42 170,34 195,24 Z"
+              fill="url(#slime1)" filter="url(#sf1)"/>
+        <!-- gotas pingando -->
+        <ellipse cx="268" cy="195" rx="10" ry="18" fill="#00CC44" opacity=".07" filter="url(#sf2)"/>
+        <ellipse cx="285" cy="222" rx="6"  ry="12" fill="#00CC44" opacity=".05" filter="url(#sf2)"/>
+        <ellipse cx="258" cy="238" rx="4"  ry="8"  fill="#00CC44" opacity=".04" filter="url(#sf2)"/>
+        <!-- brilhos pontilhados -->
+        <circle cx="190" cy="60"  r="3" fill="#66FFAA" opacity=".18"/>
+        <circle cx="240" cy="95"  r="2" fill="#88FFBB" opacity=".14"/>
+        <circle cx="160" cy="145" r="2.5" fill="#44FF88" opacity=".12"/>
+        <circle cx="210" cy="170" r="1.5" fill="#00FF77" opacity=".16"/>
+      </svg>
+
+      <svg class="acc-slime-bg bottom-left" viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="slime2" cx="45%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#00FF88" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#003311" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="sf3"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+        <path d="M30,40 C12,24 4,50 8,78 C12,108 32,128 60,138
+                 C82,146 108,140 124,122 C138,106 136,82 122,64
+                 C108,46 78,36 58,34 Z"
+              fill="url(#slime2)" filter="url(#sf3)"/>
+        <ellipse cx="52" cy="148" rx="8" ry="14" fill="#00BB44" opacity=".06" filter="url(#sf3)"/>
+        <circle cx="80"  cy="52"  r="2.5" fill="#55FF99" opacity=".14"/>
+        <circle cx="44"  cy="90"  r="2"   fill="#44FF88" opacity=".11"/>
+      </svg>
+
+      <p>Em <strong>13 de setembro de 1987</strong>, dois catadores — Roberto dos Santos Alves e Wagner Mota Pereira — invadiram as ruínas do <strong>Instituto Goiano de Radioterapia (IGR)</strong>, abandonado desde 1985 sem que os equipamentos radioativos fossem devidamente removidos.</p>
+      <p>Eles encontraram um aparelho de radioterapia modelo Picker C-3000 e removeram sua cabeça de chumbo. Dentro dela estava uma cápsula de <strong>cloreto de Césio-137</strong>, material altamente radioativo utilizado em tratamentos de câncer.</p>
+      <p>Sem saber do perigo, venderam a peça ao ferro-velho de <strong>Devair Alves Ferreira</strong>. Fascinado pelo brilho azul intenso — a luminescência de Cherenkov — ele abriu a cápsula e distribuiu fragmentos entre familiares e amigos. A contaminação se espalhou por <strong>7 locais</strong> em toda a cidade.</p>
+      <div class="acc-pull">
+        <p>"O brilho era tão bonito que parecia mágico. As pessoas queriam tocar, guardar nos bolsos. Ninguém imaginava que era veneno."</p>
+      </div>
+    </div>
+
+    <!-- Cesium capsule SVG illustration -->
+    <div style="display:flex;align-items:center;justify-content:center;">
+    <svg width="360" height="380" viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="capBg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#00C2FF" stop-opacity=".14"/>
+          <stop offset="100%" stop-color="#00C2FF" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="cesCore" cx="50%" cy="45%" r="55%">
+          <stop offset="0%"   stop-color="#A0EEFF" stop-opacity=".95"/>
+          <stop offset="50%"  stop-color="#0088DD" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#003870" stop-opacity=".5"/>
+        </radialGradient>
+        <filter id="cg"><feGaussianBlur stdDeviation="14"/></filter>
+        <filter id="cf">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="leadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%"   stop-color="#1C2D40"/>
+          <stop offset="100%" stop-color="#0C1825"/>
+        </linearGradient>
+      </defs>
+
+      <!-- ambient glow -->
+      <circle cx="180" cy="195" r="130" fill="url(#capBg)" filter="url(#cg)"/>
+
+      <!-- lead container / cylinder -->
+      <rect x="120" y="110" width="120" height="175" rx="10" fill="url(#leadGrad)" stroke="#1E3A55" stroke-width="2"/>
+      <!-- container top cap -->
+      <rect x="128" y="110" width="104" height="22" rx="6" fill="#1E3050" stroke="#2A4870" stroke-width="1.5"/>
+      <!-- bolt details -->
+      <circle cx="140" cy="121" r="4" fill="#0D1E30" stroke="#253F60" stroke-width="1"/>
+      <circle cx="220" cy="121" r="4" fill="#0D1E30" stroke="#253F60" stroke-width="1"/>
+      <!-- WARNING symbol -->
+      <rect x="128" y="138" width="104" height="14" fill="#1A0000" opacity=".4"/>
+      <text x="180" y="149" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#FF8888" letter-spacing="3" font-weight="700">☢Radioativo☢</text>
+
+      <!-- cesium capsule body -->
+      <ellipse cx="180" cy="225" rx="32" ry="52" fill="#003060" stroke="#0077BB" stroke-width="1.5"/>
+      <!-- cesium core glow -->
+      <ellipse cx="180" cy="218" rx="22" ry="35" fill="url(#cesCore)" filter="url(#cf)"/>
+      <ellipse cx="180" cy="208" rx="9"  ry="14" fill="#C0F0FF" opacity=".82"/>
+      <ellipse cx="180" cy="203" rx="4"  ry="6"  fill="white"   opacity=".9"/>
+
+      <!-- IAEA radiation symbol (decorative, small, above) -->
+      <g transform="translate(180,72)" opacity=".28">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="#00C2FF" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="5" fill="none" stroke="#00C2FF" stroke-width="1.5"/>
+        <path d="M 0,-14 L 12.1,7 L-12.1,7 Z"            fill="#00C2FF" transform="rotate(0)"/>
+        <path d="M 0,-14 L 12.1,7 L-12.1,7 Z"            fill="#00C2FF" transform="rotate(120)"/>
+        <path d="M 0,-14 L 12.1,7 L-12.1,7 Z"            fill="#00C2FF" transform="rotate(240)"/>
+        <circle cx="0" cy="0" r="5" fill="#080C14"/>
+      </g>
+
+      <!-- spec labels -->
+      <text x="180" y="305" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#3A607A" letter-spacing="2">¹³⁷Cs · 19.4 TBq · 5.24 Ci</text>
+      <text x="180" y="320" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#3A607A" letter-spacing="2">CLASSE 7 · IAEA-SSR-6 · T½=30.2a</text>
+
+      <!-- floating particles -->
+      <circle cx="95"  cy="165" r="2.5" fill="#00C2FF" opacity=".4"/>
+      <circle cx="270" cy="180" r="2"   fill="#00C2FF" opacity=".35"/>
+      <circle cx="108" cy="255" r="1.5" fill="#60DDFF" opacity=".45"/>
+      <circle cx="265" cy="248" r="2"   fill="#00C2FF" opacity=".3"/>
+      <circle cx="94"  cy="230" r="1.5" fill="#60DDFF" opacity=".38"/>
+      <circle cx="278" cy="135" r="1"   fill="#60DDFF" opacity=".3"/>
+      <circle cx="260" cy="210" r="1.5" fill="#00C2FF" opacity=".25"/>
+    </svg>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ TIMELINE ═══════════════════ -->
+<div id="timeline" class="tl-wrap">
+<div class="tl-inner">
+  <div class="sec-eye">Cronologia do Desastre</div>
+  <h2 class="sec-title">Linha do <span>Tempo</span></h2>
+
+  <div class="tl-track">
+    <div class="tl-rail"></div>
+    <div class="tl-items">
+
+      <div class="tl-item hot">
+        <div class="tl-dot"></div>
+        <div class="tl-date">JAN · 1985</div>
+        <div class="tl-ev"><strong>Abandono do IGR</strong>Instituto fecha sem remover equipamentos radioativos do prédio</div>
+      </div>
+
+      <div class="tl-item hot">
+        <div class="tl-dot"></div>
+        <div class="tl-date">13 SET · 1987</div>
+        <div class="tl-ev"><strong>Remoção da Cápsula</strong>Roberto e Wagner levam o aparelho Picker C-3000 ao ferro-velho</div>
+      </div>
+
+      <div class="tl-item hot">
+        <div class="tl-dot"></div>
+        <div class="tl-date">18 SET · 1987</div>
+        <div class="tl-ev"><strong>Cápsula Aberta</strong>Devair abre a cápsula; distribuição do material pelo bairro começa</div>
+      </div>
+
+      <div class="tl-item hot">
+        <div class="tl-dot"></div>
+        <div class="tl-date">28 SET · 1987</div>
+        <div class="tl-ev"><strong>Primeiros Sintomas</strong>Vítimas com vômito, feridas e queda de cabelo; 7 locais já afetados</div>
+      </div>
+
+      <div class="tl-item hot">
+        <div class="tl-dot"></div>
+        <div class="tl-date">29 SET · 1987</div>
+        <div class="tl-ev"><strong>Acidente Identificado</strong>CNEN confirma contaminação; estado de emergência em Goiânia</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">OUT · 1987</div>
+        <div class="tl-ev"><strong>Descontaminação</strong>Operação com 800 profissionais; 85 imóveis isolados; 3.500 m³ de rejeitos</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">MAR · 1988</div>
+        <div class="tl-ev"><strong>Depósito Final</strong>Rejeitos transferidos para depósito definitivo em Abadia de Goiás</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ AS VÍTIMAS ═══════════════════ -->
+<div id="vitimas">
+<div class="sec-wrap">
+  <div class="sec-eye">Impacto Humano</div>
+  <h2 class="sec-title">As <span>Vítimas</span></h2>
+
+  <div class="vc-grid">
+    <div class="vc-card">
+      <span class="vc-n red">4</span>
+      <div class="vc-lbl">Mortes Confirmadas</div>
+      <div class="vc-det">Por síndrome aguda de radiação nas semanas seguintes à exposição direta</div>
+    </div>
+    <div class="vc-card">
+      <span class="vc-n">249</span>
+      <div class="vc-lbl">Contaminados</div>
+      <div class="vc-det">Com contaminação interna ou externa confirmada pelo Césio-137</div>
+    </div>
+    <div class="vc-card">
+      <span class="vc-n">112K</span>
+      <div class="vc-lbl">Examinados</div>
+      <div class="vc-det">Pessoas que procuraram atendimento médico com medo de exposição</div>
+    </div>
+    <div class="vc-card">
+      <span class="vc-n">20</span>
+      <div class="vc-lbl">Internados Graves</div>
+      <div class="vc-det">Com síndrome aguda em hospitais especializados no Rio de Janeiro</div>
+    </div>
+  </div>
+
+  <div class="vc-profiles">
+    <h3>As Quatro Vítimas Fatais</h3>
+    <div class="vc-prof-grid">
+      <div class="vc-prof">
+        <div class="vc-av">👧</div>
+        <div class="vc-name">Leide das Neves Ferreira</div>
+        <div class="vc-age">6 ANOS · † 23/10/1987</div>
+        <div class="vc-story">Sobrinha de Devair. Brincou com o pó de Césio como se fosse "purpurina brilhante". Recebeu a maior dose de radiação entre todas as vítimas — 6,0 Gy.</div>
+      </div>
+      <div class="vc-prof">
+        <div class="vc-av">👩</div>
+        <div class="vc-name">Gabriela Maria Ferreira</div>
+        <div class="vc-age">37 ANOS · † 23/10/1987</div>
+        <div class="vc-story">Esposa de Devair. Trabalhou como faxineira no ferro-velho com contato prolongado com o material radioativo espalhado pela casa e pelo quintal.</div>
+      </div>
+      <div class="vc-prof">
+        <div class="vc-av">👨</div>
+        <div class="vc-name">Israel Baptista dos Santos</div>
+        <div class="vc-age">22 ANOS · † 27/10/1987</div>
+        <div class="vc-story">Funcionário do ferro-velho de Devair. Teve contato direto e prolongado com a cápsula aberta durante os dias de trabalho seguintes à abertura.</div>
+      </div>
+      <div class="vc-prof">
+        <div class="vc-av">👨</div>
+        <div class="vc-name">Admilson Alves de Souza</div>
+        <div class="vc-age">18 ANOS · † 18/11/1987</div>
+        <div class="vc-story">Também funcionário no ferro-velho. Manuseou diretamente fragmentos do material radioativo sem qualquer proteção ou conhecimento do perigo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ CONTAMINAÇÃO ═══════════════════ -->
+<div id="contaminacao" class="ct-wrap">
+<div class="sec-wrap">
+  <div class="sec-eye">Extensão do Acidente</div>
+  <h2 class="sec-title">Contaminação e <span>Impactos</span></h2>
+
+  <div class="ct-grid">
+
+    <!-- MAP -->
+    <div class="map-box">
+      <div class="map-hdr">☢ MAPA — GOIÂNIA · ÁREAS AFETADAS</div>
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" style="flex:1;min-height:280px">
+        <defs>
+          <radialGradient id="z1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF3030" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#FF3030" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="z2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF8800" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#FF8800" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="z3" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFCC00" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#FFCC00" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- city shape -->
+        <path d="M58,75 Q80,55 125,50 Q168,46 208,58 Q248,70 268,104
+                 Q282,135 276,174 Q268,214 246,238 Q216,268 175,272
+                 Q134,278 104,260 Q74,240 60,210 Q46,178 52,138 Q55,105 58,75Z"
+              fill="#111D2E" stroke="#1E3A5F" stroke-width="1.5"/>
+
+        <!-- street grid (faint) -->
+        <g stroke="#1A2D45" stroke-width="0.8" opacity=".9">
+          <line x1="95"  y1="50"  x2="95"  y2="272"/>
+          <line x1="145" y1="48"  x2="145" y2="274"/>
+          <line x1="195" y1="57"  x2="195" y2="264"/>
+          <line x1="245" y1="80"  x2="245" y2="238"/>
+          <line x1="52"  y1="95"  x2="272" y2="95"/>
+          <line x1="50"  y1="145" x2="274" y2="145"/>
+          <line x1="50"  y1="195" x2="264" y2="195"/>
+          <line x1="54"  y1="242" x2="248" y2="242"/>
+        </g>
+
+        <!-- contamination zones -->
+        <circle cx="150" cy="155" r="64" fill="url(#z1)"/>
+        <circle cx="183" cy="122" r="38" fill="url(#z2)"/>
+        <circle cx="116" cy="183" r="30" fill="url(#z3)"/>
+        <circle cx="198" cy="185" r="24" fill="url(#z2)"/>
+        <circle cx="148" cy="215" r="18" fill="url(#z3)"/>
+        <circle cx="115" cy="125" r="15" fill="url(#z3)"/>
+        <circle cx="210" cy="148" r="15" fill="url(#z3)"/>
+
+        <!-- key location markers -->
+        <!-- Ferro-Velho (epicenter) -->
+        <circle cx="150" cy="152" r="7.5" fill="#FF3030"/>
+        <circle cx="150" cy="152" r="13" fill="none" stroke="#FF3030" stroke-width="1.2" opacity=".45"/>
+        <circle cx="150" cy="152" r="18" fill="none" stroke="#FF3030" stroke-width=".6" opacity=".2"/>
+        <text x="158" y="147" font-family="Space Mono" font-size="7" fill="#FF8888" font-weight="700">Ferro-Velho Devair</text>
+
+        <!-- IGR -->
+        <circle cx="183" cy="120" r="5" fill="#FF8800"/>
+        <text x="191" y="115" font-family="Space Mono" font-size="6.5" fill="#FFB066">IGR Abandonado</text>
+
+        <!-- Residências -->
+        <circle cx="115" cy="183" r="4" fill="#FFCC00"/>
+        <text x="57"  y="181" font-family="Space Mono" font-size="6" fill="#FFDD80">Casa da família</text>
+
+        <!-- outros focos -->
+        <circle cx="196" cy="184" r="3.5" fill="#FF8800" opacity=".7"/>
+        <circle cx="148" cy="214" r="3"   fill="#FFCC00" opacity=".7"/>
+        <circle cx="115" cy="124" r="3"   fill="#FFCC00" opacity=".6"/>
+        <circle cx="210" cy="148" r="3"   fill="#FFCC00" opacity=".6"/>
+
+        <!-- north arrow -->
+        <g transform="translate(266,70)">
+          <line x1="0" y1="14" x2="0" y2="-2" stroke="#446688" stroke-width="1.5"/>
+          <polygon points="0,-6 -3,3 3,3" fill="#446688"/>
+          <text x="0" y="22" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#446688">N</text>
+        </g>
+
+        <!-- legend -->
+        <g transform="translate(60,258)">
+          <circle cx="0" cy="0"  r="4" fill="#FF3030"/>
+          <text x="8"  y="4"  font-family="Space Mono" font-size="6.5" fill="#8899AA">Alta contaminação</text>
+          <circle cx="0" cy="14" r="4" fill="#FF8800"/>
+          <text x="8"  y="18" font-family="Space Mono" font-size="6.5" fill="#8899AA">Média</text>
+          <circle cx="0" cy="28" r="4" fill="#FFCC00"/>
+          <text x="8"  y="32" font-family="Space Mono" font-size="6.5" fill="#8899AA">Baixa</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- STATS -->
+    <div>
+      <p style="color:var(--txt-m);font-size:15px;margin-bottom:32px;line-height:1.85">
+        O Césio se espalhou por <strong style="color:var(--txt)">7 locais distintos</strong> em Goiânia
+        por meio do transporte físico de fragmentos e pela contaminação por pó radioativo
+        em mãos, roupas e superfícies domésticas.
+      </p>
+      <div class="ct-bars">
+        <div class="bar-row">
+          <div class="bar-hdr">
+            <span class="bar-lbl">Pessoas diretamente expostas</span>
+            <span class="bar-val">249</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-hdr">
+            <span class="bar-lbl">Com contaminação interna</span>
+            <span class="bar-val">129</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:52%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-hdr">
+            <span class="bar-lbl">Imóveis monitorados</span>
+            <span class="bar-val">85</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:34%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-hdr">
+            <span class="bar-lbl">Volume de rejeitos (m³)</span>
+            <span class="bar-val">3.500</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill red" style="width:72%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-hdr">
+            <span class="bar-lbl">Dose máxima (Leide das Neves)</span>
+            <span class="bar-val">6,0 Gy</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-hdr">
+            <span class="bar-lbl">Dose máxima anual segura</span>
+            <span class="bar-val">0,02 Gy</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:2%"></div></div>
+        </div>
+      </div>
+      <div class="ct-alert">
+        <div class="ct-alert-tag">Atividade Radioativa Total</div>
+        <div class="ct-alert-n">19,4 TBq</div>
+        <div class="ct-alert-sub">Terabecquerels na cápsula original (≈ 5,24 Ci de ¹³⁷Cs)<br>
+          — 300× acima do limiar de acidente grave da AIEA</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ CONSEQUÊNCIAS ═══════════════════ -->
+<div id="consequencias">
+<div class="sec-wrap">
+  <div class="sec-eye">Legado do Acidente</div>
+  <h2 class="sec-title">Consequências para <span>Goiânia</span></h2>
+
+  <div class="co-grid">
+    <div class="co-card">
+      <div class="co-ico">🏥</div>
+      <div class="co-ttl">Sequelas à Saúde Pública</div>
+      <div class="co-txt">Sobreviventes desenvolveram anemia crônica, lesões renais e maior risco de câncer. O acompanhamento médico especializado durou décadas e revelou danos genéticos em descendentes.</div>
+    </div>
+    <div class="co-card">
+      <div class="co-ico">🏘️</div>
+      <div class="co-ttl">Destruição de Imóveis</div>
+      <div class="co-txt">Diversas casas foram totalmente demolidas por serem irrecuperáveis. Bairros inteiros sofreram desvalorização severa e o estigma social afetou os moradores por anos.</div>
+    </div>
+    <div class="co-card">
+      <div class="co-ico">⚖️</div>
+      <div class="co-ttl">Reformas Legislativas</div>
+      <div class="co-txt">O Brasil reformulou completamente a legislação sobre materiais radioativos. A CNEN recebeu novos poderes fiscalizatórios e normas rigorosas de licenciamento foram criadas.</div>
+    </div>
+    <div class="co-card">
+      <div class="co-ico">🌍</div>
+      <div class="co-ttl">Repercussão Internacional</div>
+      <div class="co-txt">Tornou-se caso de estudo obrigatório da AIEA e OMS. Influenciou protocolos internacionais de segurança de fontes radioativas em mais de 100 países membros.</div>
+    </div>
+    <div class="co-card">
+      <div class="co-ico">💔</div>
+      <div class="co-ttl">Trauma e Exclusão Social</div>
+      <div class="co-txt">Vítimas sofreram preconceito e abandono. Produtos de Goiânia foram boicotados; o turismo despencou. A cidade levou anos para recuperar sua reputação nacional e internacional.</div>
+    </div>
+    <div class="co-card">
+      <div class="co-ico">🗑️</div>
+      <div class="co-ttl">Depósito de Abadia de Goiás</div>
+      <div class="co-txt">Os 3.500 m³ de rejeitos radioativos foram transferidos para um depósito de rejeitos de baixo e médio nível em Abadia de Goiás, onde permanecem monitorados até hoje.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ CURIOSIDADES ═══════════════════ -->
+<div id="curiosidades" class="cu-wrap">
+<div class="sec-wrap">
+  <div class="sec-eye">Você Sabia?</div>
+  <h2 class="sec-title"><span>Curiosidades</span> Científicas</h2>
+
+  <div class="cu-grid">
+    <div class="cu-item">
+      <div class="cu-num">01</div>
+      <div>
+        <div class="cu-h4">O Brilho Azul tem Explicação Científica</div>
+        <p class="cu-p">O fascinante brilho não é radioatividade visível — é a <strong>luminescência de Cherenkov</strong>: radiação emitida quando partículas carregadas se movem mais rápido do que a luz naquele meio. O mesmo fenômeno cria o brilho azul em reatores nucleares subaquáticos.</p>
+      </div>
+    </div>
+    <div class="cu-item">
+      <div class="cu-num">02</div>
+      <div>
+        <div class="cu-h4">Meia-Vida de 30 Anos</div>
+        <p class="cu-p">O Césio-137 possui meia-vida de <strong>30,17 anos</strong>. Mais de 37 anos depois do acidente, parte do material original ainda é radioativo. O depósito em Abadia de Goiás precisará de monitoramento por séculos.</p>
+      </div>
+    </div>
+    <div class="cu-item">
+      <div class="cu-num">03</div>
+      <div>
+        <div class="cu-h4">Sônia Valença: a Heroína Anônima</div>
+        <p class="cu-p">Foi <strong>Sônia Valença</strong>, cunhada de Devair, quem levou um saco com fragmentos contaminados ao Centro de Vigilância Epidemiológica e insistiu na investigação — sem saber que carregava material radioativo nas próprias mãos.</p>
+      </div>
+    </div>
+    <div class="cu-item">
+      <div class="cu-num">04</div>
+      <div>
+        <div class="cu-h4">Cápsula Selada com uma Razão</div>
+        <p class="cu-p">A blindagem de chumbo e aço da cápsula existia justamente para impedir qualquer vazamento. Ao ser forçada com ferramentas de sucata, <strong>o cloreto se fragmentou em pó</strong> — a forma mais perigosa de contaminação por inalação e ingestão.</p>
+      </div>
+    </div>
+    <div class="cu-item">
+      <div class="cu-num">05</div>
+      <div>
+        <div class="cu-h4">Enterro de Leide Gerou Protestos</div>
+        <p class="cu-p">Centenas de moradores tentaram impedir o sepultamento de Leide das Neves no cemitério local por medo de contaminação do solo. O caixão triplo de chumbo e polietileno exigiu escolta policial para chegar ao campo santo.</p>
+      </div>
+    </div>
+    <div class="cu-item">
+      <div class="cu-num">06</div>
+      <div>
+        <div class="cu-h4">Nível 5 na Escala INES</div>
+        <p class="cu-p">Goiânia é classificado como <strong>Nível 5 na Escala INES</strong> — o mesmo do acidente de Three Mile Island (EUA, 1979). Está abaixo apenas de Chernobyl e Fukushima (Nível 7). É o maior acidente radiológico fora de usinas nucleares já registrado.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ REFERÊNCIAS ═══════════════════ -->
+<div id="referencias">
+<div class="sec-wrap">
+  <div class="sec-eye">Fontes Acadêmicas</div>
+  <h2 class="sec-title"><span>Referências</span></h2>
+
+  <ul class="ref-list">
+    <li class="ref-item">
+      <span class="ref-num">[01]</span>
+      <div class="ref-txt"><strong>INTERNATIONAL ATOMIC ENERGY AGENCY.</strong> The Radiological Accident in Goiânia. Vienna: IAEA, 1988. IAEA Safety Series No. 87. Disponível em: iaea.org/publications/3033</div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[02]</span>
+      <div class="ref-txt"><strong>COMISSÃO NACIONAL DE ENERGIA NUCLEAR (CNEN).</strong> Acidente Radiológico de Goiânia: aspectos históricos, médicos e de proteção radiológica. Brasília: CNEN, 1997.</div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[03]</span>
+      <div class="ref-txt"><strong>BRANDÃO-MELLO, C.E.; OLIVEIRA, A.R.</strong> Medical Aspects of the Goiânia Accident. <em>Health Physics</em>, v. 60, n. 1, p. 12–20, 1991.</div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[04]</span>
+      <div class="ref-txt"><strong>WORLD HEALTH ORGANIZATION.</strong> Health Effects of the Chernobyl Accident and Special Health Care Programmes. WHO Press, 2006. (Cap. 11: Radiological Accidents — Goiânia case study)</div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[05]</span>
+      <div class="ref-txt"><strong>MINISTÉRIO DA SAÚDE DO BRASIL / FUNASA.</strong> Acidente com Césio-137 em Goiânia: relatório técnico. Brasília, 1987. Série B: Textos Básicos de Saúde.</div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[06]</span>
+      <div class="ref-txt"><strong>FARIA, E.A.; AMARAL, E.C.S.</strong> The Goiânia Accident: Lessons Learned for Emergency Preparedness. <em>Radiation Protection Dosimetry</em>, v. 162, n. 1–2, p. 21–27, 2014.</div>
+    </li>
+  </ul>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<div class="footer-wrap">
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Césio-137: O Maior Acidente Radiológico do Brasil</h3>
+      <p>Trabalho escolar desenvolvido para conscientização sobre segurança radiológica e preservação da memória histórica do acidente de 1987 em Goiânia, Goiás, Brasil.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Seções</h4>
+      <ul>
+        <li>O que aconteceu?</li>
+        <li>Linha do Tempo</li>
+        <li>As Vítimas</li>
+        <li>Contaminação e Impactos</li>
+        <li>Consequências</li>
+        <li>Curiosidades</li>
+        <li>Referências</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sobre o Projeto</h4>
+      <ul>
+        <li>Trabalho Escolar · 2026</li>
+        <li>2º Ensino Médio — Elite rede de ensino</li>
+        <li>ocorreu em Goiânia, Goiás</li>
+        <li>Fontes: AIEA · CNEN</li>
+        <li>OMS · Min. da Saúde</li>
+      </ul>
+    </div>
+  <div class="footer-col">
+      <h4>integrantes do projeto</h4>
+      <ul>
+        <li>manuela menusier</li>
+        <li>bernardo aguiar</li>
+        <li>eduarda gonçalves</li>
+        <li>enzo ardisson</li>
+        <li>miguel carlos</li>
+        <li>joao vitor santos</li>
+        <li>jullyana cristina</li>
+        <li>thalita pereira</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>linguagens usadas</h4>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>SVG</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-cr">
+      Produzido com fins <span>educacionais</span> &nbsp;·&nbsp;
+      Rio de janeiro, 2026 &nbsp;·&nbsp; Fontes: IAEA, CNEN, Ministério da Saúde
+    </div>
+    <div class="footer-tag">☢ &nbsp;¹³⁷Cs &nbsp;· &nbsp;T½ = 30,17 a &nbsp;·&nbsp; INES NÍVEL 5</div>
+    <div class="footer-sym">☢</div>
+  </div>
+</div>
+</div>
+
+</body>
+</html>
