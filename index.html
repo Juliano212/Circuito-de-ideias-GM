@@ -454,6 +454,267 @@
     .sec-title { font-size: 26px; }
     .vc-n { font-size: 30px; }
   }
+
+  /* ═══════════════════════════════════════════════════════
+     REVEAL ON SCROLL
+  ═══════════════════════════════════════════════════════ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(48px);
+    transition: opacity 0.85s cubic-bezier(.16,1,.3,1),
+                transform 0.85s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-56px);
+    transition: opacity 0.9s cubic-bezier(.16,1,.3,1),
+                transform 0.9s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(56px);
+    transition: opacity 0.9s cubic-bezier(.16,1,.3,1),
+                transform 0.9s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.88);
+    transition: opacity 0.8s cubic-bezier(.16,1,.3,1),
+                transform 0.8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+  /* stagger delays */
+  .d1  { transition-delay: 0.05s; }
+  .d2  { transition-delay: 0.12s; }
+  .d3  { transition-delay: 0.19s; }
+  .d4  { transition-delay: 0.26s; }
+  .d5  { transition-delay: 0.33s; }
+  .d6  { transition-delay: 0.40s; }
+  .d7  { transition-delay: 0.47s; }
+  .d8  { transition-delay: 0.54s; }
+
+  /* ═══════════════════════════════════════════════════════
+     HERO — PARTICLE CANVAS & PARALLAX
+  ═══════════════════════════════════════════════════════ */
+  #particle-canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* rings rotate via JS-assigned var */
+  .hero-ring {
+    animation: ring-spin 30s linear infinite;
+    transform-origin: center center;
+  }
+  .r1 { animation-duration: 40s; }
+  .r2 { animation-duration: 28s; animation-direction: reverse; }
+  .r3 { animation-duration: 18s; }
+  @keyframes ring-spin {
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+
+  /* hero glow pulse */
+  .src-glow {
+    animation: glow-pulse 4s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%,100% { filter: drop-shadow(0 0 20px rgba(0,194,255,.4)); transform: translate(-50%,-50%) scale(1); }
+    50%      { filter: drop-shadow(0 0 55px rgba(0,194,255,.8)); transform: translate(-50%,-50%) scale(1.06); }
+  }
+
+  /* hero entry animations */
+  .h-eye   { animation: fadeUp 0.9s 0.1s both; }
+  .h-title { animation: fadeUp 0.9s 0.25s both; }
+  .h-sub   { animation: fadeUp 0.9s 0.4s both; }
+  .h-rule  { animation: fadeUp 0.9s 0.5s both; }
+  .h-desc  { animation: fadeUp 0.9s 0.6s both; }
+  .h-stats { animation: fadeUp 0.9s 0.8s both; }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(32px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* city silhouette parallax handled in JS */
+  .hero-city { will-change: transform; }
+
+  /* ═══════════════════════════════════════════════════════
+     3-D TILT CARDS  (applied via JS)
+  ═══════════════════════════════════════════════════════ */
+  .tilt-card {
+    will-change: transform;
+    transition: box-shadow 0.3s, border-color 0.3s;
+    transform-style: preserve-3d;
+  }
+
+  /* enhanced hover glow for consequence + curiosity cards */
+  .co-card {
+    transition: transform 0.35s cubic-bezier(.16,1,.3,1),
+                border-color 0.25s, box-shadow 0.35s;
+  }
+  .co-card:hover {
+    border-color: rgba(0,194,255,.35);
+    box-shadow: 0 18px 48px rgba(0,50,120,.35), 0 0 0 1px rgba(0,194,255,.12);
+  }
+
+  .vc-card {
+    transition: transform 0.35s cubic-bezier(.16,1,.3,1),
+                border-color 0.25s, box-shadow 0.35s;
+  }
+  .vc-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--border-b);
+    box-shadow: 0 20px 50px rgba(0,60,160,.3);
+  }
+
+  .vc-prof {
+    transition: transform 0.35s cubic-bezier(.16,1,.3,1),
+                border-color 0.25s, box-shadow 0.35s;
+  }
+  .vc-prof:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-b);
+    box-shadow: 0 16px 40px rgba(0,50,140,.25);
+  }
+
+  .ref-item {
+    transition: transform 0.3s cubic-bezier(.16,1,.3,1),
+                border-color 0.25s, background 0.25s;
+  }
+  .ref-item:hover {
+    transform: translateX(8px);
+    border-color: rgba(0,194,255,.3);
+    background: var(--card2);
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     TIMELINE — animated progress rail
+  ═══════════════════════════════════════════════════════ */
+  .tl-rail-fill {
+    position: absolute;
+    top: 20px; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blu), var(--blu-b));
+    width: 0%;
+    transition: width 1.8s cubic-bezier(.16,1,.3,1);
+    z-index: 1;
+  }
+
+  .tl-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(.16,1,.3,1),
+                transform 0.7s cubic-bezier(.16,1,.3,1);
+  }
+  .tl-item.tl-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* dot ping animation on active */
+  .tl-item.hot .tl-dot::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,194,255,.45);
+    animation: dot-ping 2s ease-out infinite;
+  }
+  @keyframes dot-ping {
+    0%   { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     BAR FILLS — animated on scroll
+  ═══════════════════════════════════════════════════════ */
+  .bar-fill {
+    width: 0% !important;
+    transition: width 1.2s cubic-bezier(.16,1,.3,1);
+  }
+  .bar-fill.bar-animated {
+    width: var(--bar-w) !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     SECTION  eye / title subtle entrance
+  ═══════════════════════════════════════════════════════ */
+  .sec-eye {
+    transition-delay: 0s;
+  }
+  .sec-title {
+    transition-delay: 0.08s;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     FLOATING PARTICLES on cesium capsule SVG
+  ═══════════════════════════════════════════════════════ */
+  @keyframes float-particle {
+    0%, 100% { transform: translate(0,0); opacity: .4; }
+    33%       { transform: translate(6px, -10px); opacity: .7; }
+    66%       { transform: translate(-4px, -6px); opacity: .5; }
+  }
+  .cap-particle { animation: float-particle 5s ease-in-out infinite; }
+  .cap-particle:nth-child(2) { animation-delay: -1.4s; }
+  .cap-particle:nth-child(3) { animation-delay: -2.8s; }
+  .cap-particle:nth-child(4) { animation-delay: -0.7s; }
+
+  /* ═══════════════════════════════════════════════════════
+     NAV — glitch / badge pulse
+  ═══════════════════════════════════════════════════════ */
+  .nav-badge {
+    animation: badge-pulse 3s ease-in-out infinite;
+  }
+  @keyframes badge-pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(0,194,255,0); }
+    50%     { box-shadow: 0 0 12px 0 rgba(0,194,255,.25); }
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     SCROLL HINT
+  ═══════════════════════════════════════════════════════ */
+  .scroll-line {
+    animation: scroll-drop 1.6s ease-in-out infinite;
+  }
+  @keyframes scroll-drop {
+    0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50%  { transform: scaleY(1); transform-origin: top; }
+    51%  { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; opacity: 0.2; }
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     CURIOSIDADES — number reveal
+  ═══════════════════════════════════════════════════════ */
+  .cu-num {
+    transition: color 0.6s, opacity 0.6s;
+  }
+  .cu-item.visible .cu-num {
+    color: rgba(0,194,255,.22) !important;
+    opacity: 1;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     STAT COUNTER
+  ═══════════════════════════════════════════════════════ */
+  .h-stat-n[data-count] { display: inline-block; }
+
+  /* ═══════════════════════════════════════════════════════
+     @media reduced motion
+  ═══════════════════════════════════════════════════════ */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right, .reveal-scale,
+    .tl-item { transition: none !important; opacity: 1 !important; transform: none !important; }
+    .hero-ring, .src-glow, .nav-badge, .scroll-line { animation: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -478,6 +739,9 @@
 
 <!-- ═══════════════════ HERO ═══════════════════ -->
 <section class="hero">
+
+  <!-- particle canvas -->
+  <canvas id="particle-canvas"></canvas>
 
   <!-- decorative rings -->
   <div class="hero-rings">
@@ -603,11 +867,11 @@
 <!-- ═══════════════════ O QUE ACONTECEU ═══════════════════ -->
 <div id="aconteceu">
 <div class="sec-wrap">
-  <div class="sec-eye">Contexto Histórico</div>
-  <h2 class="sec-title">O que <span>aconteceu?</span></h2>
+  <div class="sec-eye reveal">Contexto Histórico</div>
+  <h2 class="sec-title reveal d1">O que <span>aconteceu?</span></h2>
 
   <div class="acc-grid">
-    <div class="acc-text acc-slime-wrap">
+    <div class="acc-text acc-slime-wrap reveal-left">
 
       <!-- gosma radioativa decorativa de fundo -->
       <svg class="acc-slime-bg top-right" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
@@ -663,7 +927,7 @@
     </div>
 
     <!-- Cesium capsule SVG illustration -->
-    <div style="display:flex;align-items:center;justify-content:center;">
+    <div style="display:flex;align-items:center;justify-content:center;" class="reveal-right d1">
     <svg width="360" height="380" viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="capBg" cx="50%" cy="50%" r="50%">
@@ -740,11 +1004,12 @@
 <!-- ═══════════════════ TIMELINE ═══════════════════ -->
 <div id="timeline" class="tl-wrap">
 <div class="tl-inner">
-  <div class="sec-eye">Cronologia do Desastre</div>
-  <h2 class="sec-title">Linha do <span>Tempo</span></h2>
+  <div class="sec-eye reveal">Cronologia do Desastre</div>
+  <h2 class="sec-title reveal d1">Linha do <span>Tempo</span></h2>
 
   <div class="tl-track">
     <div class="tl-rail"></div>
+    <div class="tl-rail-fill" id="tl-rail-fill"></div>
     <div class="tl-items">
 
       <div class="tl-item hot">
@@ -799,26 +1064,26 @@
 <!-- ═══════════════════ AS VÍTIMAS ═══════════════════ -->
 <div id="vitimas">
 <div class="sec-wrap">
-  <div class="sec-eye">Impacto Humano</div>
-  <h2 class="sec-title">As <span>Vítimas</span></h2>
+  <div class="sec-eye reveal">Impacto Humano</div>
+  <h2 class="sec-title reveal d1">As <span>Vítimas</span></h2>
 
   <div class="vc-grid">
-    <div class="vc-card">
+    <div class="vc-card tilt-card reveal d1">
       <span class="vc-n red">4</span>
       <div class="vc-lbl">Mortes Confirmadas</div>
       <div class="vc-det">Por síndrome aguda de radiação nas semanas seguintes à exposição direta</div>
     </div>
-    <div class="vc-card">
+    <div class="vc-card tilt-card reveal d2">
       <span class="vc-n">249</span>
       <div class="vc-lbl">Contaminados</div>
       <div class="vc-det">Com contaminação interna ou externa confirmada pelo Césio-137</div>
     </div>
-    <div class="vc-card">
+    <div class="vc-card tilt-card reveal d3">
       <span class="vc-n">112K</span>
       <div class="vc-lbl">Examinados</div>
       <div class="vc-det">Pessoas que procuraram atendimento médico com medo de exposição</div>
     </div>
-    <div class="vc-card">
+    <div class="vc-card tilt-card reveal d4">
       <span class="vc-n">20</span>
       <div class="vc-lbl">Internados Graves</div>
       <div class="vc-det">Com síndrome aguda em hospitais especializados no Rio de Janeiro</div>
@@ -826,27 +1091,27 @@
   </div>
 
   <div class="vc-profiles">
-    <h3>As Quatro Vítimas Fatais</h3>
+    <h3 class="reveal">As Quatro Vítimas Fatais</h3>
     <div class="vc-prof-grid">
-      <div class="vc-prof">
+      <div class="vc-prof tilt-card reveal d1">
         <div class="vc-av">👧</div>
         <div class="vc-name">Leide das Neves Ferreira</div>
         <div class="vc-age">6 ANOS · † 23/10/1987</div>
         <div class="vc-story">Sobrinha de Devair. Brincou com o pó de Césio como se fosse "purpurina brilhante". Recebeu a maior dose de radiação entre todas as vítimas — 6,0 Gy.</div>
       </div>
-      <div class="vc-prof">
+      <div class="vc-prof tilt-card reveal d2">
         <div class="vc-av">👩</div>
         <div class="vc-name">Gabriela Maria Ferreira</div>
         <div class="vc-age">37 ANOS · † 23/10/1987</div>
         <div class="vc-story">Esposa de Devair. Trabalhou como faxineira no ferro-velho com contato prolongado com o material radioativo espalhado pela casa e pelo quintal.</div>
       </div>
-      <div class="vc-prof">
+      <div class="vc-prof tilt-card reveal d3">
         <div class="vc-av">👨</div>
         <div class="vc-name">Israel Baptista dos Santos</div>
         <div class="vc-age">22 ANOS · † 27/10/1987</div>
         <div class="vc-story">Funcionário do ferro-velho de Devair. Teve contato direto e prolongado com a cápsula aberta durante os dias de trabalho seguintes à abertura.</div>
       </div>
-      <div class="vc-prof">
+      <div class="vc-prof tilt-card reveal d4">
         <div class="vc-av">👨</div>
         <div class="vc-name">Admilson Alves de Souza</div>
         <div class="vc-age">18 ANOS · † 18/11/1987</div>
@@ -862,13 +1127,13 @@
 <!-- ═══════════════════ CONTAMINAÇÃO ═══════════════════ -->
 <div id="contaminacao" class="ct-wrap">
 <div class="sec-wrap">
-  <div class="sec-eye">Extensão do Acidente</div>
-  <h2 class="sec-title">Contaminação e <span>Impactos</span></h2>
+  <div class="sec-eye reveal">Extensão do Acidente</div>
+  <h2 class="sec-title reveal d1">Contaminação e <span>Impactos</span></h2>
 
   <div class="ct-grid">
 
     <!-- MAP -->
-    <div class="map-box">
+    <div class="map-box reveal-left d1">
       <div class="map-hdr">☢ MAPA — GOIÂNIA · ÁREAS AFETADAS</div>
       <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" style="flex:1;min-height:280px">
         <defs>
@@ -954,7 +1219,7 @@
     </div>
 
     <!-- STATS -->
-    <div>
+    <div class="reveal-right d2">
       <p style="color:var(--txt-m);font-size:15px;margin-bottom:32px;line-height:1.85">
         O Césio se espalhou por <strong style="color:var(--txt)">7 locais distintos</strong> em Goiânia
         por meio do transporte físico de fragmentos e pela contaminação por pó radioativo
@@ -966,42 +1231,42 @@
             <span class="bar-lbl">Pessoas diretamente expostas</span>
             <span class="bar-val">249</span>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+          <div class="bar-track"><div class="bar-fill" data-w="85%"></div></div>
         </div>
         <div class="bar-row">
           <div class="bar-hdr">
             <span class="bar-lbl">Com contaminação interna</span>
             <span class="bar-val">129</span>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:52%"></div></div>
+          <div class="bar-track"><div class="bar-fill" data-w="52%"></div></div>
         </div>
         <div class="bar-row">
           <div class="bar-hdr">
             <span class="bar-lbl">Imóveis monitorados</span>
             <span class="bar-val">85</span>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:34%"></div></div>
+          <div class="bar-track"><div class="bar-fill" data-w="34%"></div></div>
         </div>
         <div class="bar-row">
           <div class="bar-hdr">
             <span class="bar-lbl">Volume de rejeitos (m³)</span>
             <span class="bar-val">3.500</span>
           </div>
-          <div class="bar-track"><div class="bar-fill red" style="width:72%"></div></div>
+          <div class="bar-track"><div class="bar-fill red" data-w="72%"></div></div>
         </div>
         <div class="bar-row">
           <div class="bar-hdr">
             <span class="bar-lbl">Dose máxima (Leide das Neves)</span>
             <span class="bar-val">6,0 Gy</span>
           </div>
-          <div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div>
+          <div class="bar-track"><div class="bar-fill red" data-w="100%"></div></div>
         </div>
         <div class="bar-row">
           <div class="bar-hdr">
             <span class="bar-lbl">Dose máxima anual segura</span>
             <span class="bar-val">0,02 Gy</span>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:2%"></div></div>
+          <div class="bar-track"><div class="bar-fill" data-w="2%"></div></div>
         </div>
       </div>
       <div class="ct-alert">
@@ -1021,36 +1286,36 @@
 <!-- ═══════════════════ CONSEQUÊNCIAS ═══════════════════ -->
 <div id="consequencias">
 <div class="sec-wrap">
-  <div class="sec-eye">Legado do Acidente</div>
-  <h2 class="sec-title">Consequências para <span>Goiânia</span></h2>
+  <div class="sec-eye reveal">Legado do Acidente</div>
+  <h2 class="sec-title reveal d1">Consequências para <span>Goiânia</span></h2>
 
   <div class="co-grid">
-    <div class="co-card">
+    <div class="co-card tilt-card reveal d1">
       <div class="co-ico">🏥</div>
       <div class="co-ttl">Sequelas à Saúde Pública</div>
       <div class="co-txt">Sobreviventes desenvolveram anemia crônica, lesões renais e maior risco de câncer. O acompanhamento médico especializado durou décadas e revelou danos genéticos em descendentes.</div>
     </div>
-    <div class="co-card">
+    <div class="co-card tilt-card reveal d2">
       <div class="co-ico">🏘️</div>
       <div class="co-ttl">Destruição de Imóveis</div>
       <div class="co-txt">Diversas casas foram totalmente demolidas por serem irrecuperáveis. Bairros inteiros sofreram desvalorização severa e o estigma social afetou os moradores por anos.</div>
     </div>
-    <div class="co-card">
+    <div class="co-card tilt-card reveal d3">
       <div class="co-ico">⚖️</div>
       <div class="co-ttl">Reformas Legislativas</div>
       <div class="co-txt">O Brasil reformulou completamente a legislação sobre materiais radioativos. A CNEN recebeu novos poderes fiscalizatórios e normas rigorosas de licenciamento foram criadas.</div>
     </div>
-    <div class="co-card">
+    <div class="co-card tilt-card reveal d4">
       <div class="co-ico">🌍</div>
       <div class="co-ttl">Repercussão Internacional</div>
       <div class="co-txt">Tornou-se caso de estudo obrigatório da AIEA e OMS. Influenciou protocolos internacionais de segurança de fontes radioativas em mais de 100 países membros.</div>
     </div>
-    <div class="co-card">
+    <div class="co-card tilt-card reveal d5">
       <div class="co-ico">💔</div>
       <div class="co-ttl">Trauma e Exclusão Social</div>
       <div class="co-txt">Vítimas sofreram preconceito e abandono. Produtos de Goiânia foram boicotados; o turismo despencou. A cidade levou anos para recuperar sua reputação nacional e internacional.</div>
     </div>
-    <div class="co-card">
+    <div class="co-card tilt-card reveal d6">
       <div class="co-ico">🗑️</div>
       <div class="co-ttl">Depósito de Abadia de Goiás</div>
       <div class="co-txt">Os 3.500 m³ de rejeitos radioativos foram transferidos para um depósito de rejeitos de baixo e médio nível em Abadia de Goiás, onde permanecem monitorados até hoje.</div>
@@ -1064,46 +1329,46 @@
 <!-- ═══════════════════ CURIOSIDADES ═══════════════════ -->
 <div id="curiosidades" class="cu-wrap">
 <div class="sec-wrap">
-  <div class="sec-eye">Você Sabia?</div>
-  <h2 class="sec-title"><span>Curiosidades</span> Científicas</h2>
+  <div class="sec-eye reveal">Você Sabia?</div>
+  <h2 class="sec-title reveal d1"><span>Curiosidades</span> Científicas</h2>
 
   <div class="cu-grid">
-    <div class="cu-item">
+    <div class="cu-item reveal d1">
       <div class="cu-num">01</div>
       <div>
         <div class="cu-h4">O Brilho Azul tem Explicação Científica</div>
         <p class="cu-p">O fascinante brilho não é radioatividade visível — é a <strong>luminescência de Cherenkov</strong>: radiação emitida quando partículas carregadas se movem mais rápido do que a luz naquele meio. O mesmo fenômeno cria o brilho azul em reatores nucleares subaquáticos.</p>
       </div>
     </div>
-    <div class="cu-item">
+    <div class="cu-item reveal d2">
       <div class="cu-num">02</div>
       <div>
         <div class="cu-h4">Meia-Vida de 30 Anos</div>
         <p class="cu-p">O Césio-137 possui meia-vida de <strong>30,17 anos</strong>. Mais de 37 anos depois do acidente, parte do material original ainda é radioativo. O depósito em Abadia de Goiás precisará de monitoramento por séculos.</p>
       </div>
     </div>
-    <div class="cu-item">
+    <div class="cu-item reveal d3">
       <div class="cu-num">03</div>
       <div>
         <div class="cu-h4">Sônia Valença: a Heroína Anônima</div>
         <p class="cu-p">Foi <strong>Sônia Valença</strong>, cunhada de Devair, quem levou um saco com fragmentos contaminados ao Centro de Vigilância Epidemiológica e insistiu na investigação — sem saber que carregava material radioativo nas próprias mãos.</p>
       </div>
     </div>
-    <div class="cu-item">
+    <div class="cu-item reveal d4">
       <div class="cu-num">04</div>
       <div>
         <div class="cu-h4">Cápsula Selada com uma Razão</div>
         <p class="cu-p">A blindagem de chumbo e aço da cápsula existia justamente para impedir qualquer vazamento. Ao ser forçada com ferramentas de sucata, <strong>o cloreto se fragmentou em pó</strong> — a forma mais perigosa de contaminação por inalação e ingestão.</p>
       </div>
     </div>
-    <div class="cu-item">
+    <div class="cu-item reveal d5">
       <div class="cu-num">05</div>
       <div>
         <div class="cu-h4">Enterro de Leide Gerou Protestos</div>
         <p class="cu-p">Centenas de moradores tentaram impedir o sepultamento de Leide das Neves no cemitério local por medo de contaminação do solo. O caixão triplo de chumbo e polietileno exigiu escolta policial para chegar ao campo santo.</p>
       </div>
     </div>
-    <div class="cu-item">
+    <div class="cu-item reveal d6">
       <div class="cu-num">06</div>
       <div>
         <div class="cu-h4">Nível 5 na Escala INES</div>
@@ -1119,31 +1384,31 @@
 <!-- ═══════════════════ REFERÊNCIAS ═══════════════════ -->
 <div id="referencias">
 <div class="sec-wrap">
-  <div class="sec-eye">Fontes Acadêmicas</div>
-  <h2 class="sec-title"><span>Referências</span></h2>
+  <div class="sec-eye reveal">Fontes Acadêmicas</div>
+  <h2 class="sec-title reveal d1"><span>Referências</span></h2>
 
   <ul class="ref-list">
-    <li class="ref-item">
+    <li class="ref-item reveal d1">
       <span class="ref-num">[01]</span>
       <div class="ref-txt"><strong>INTERNATIONAL ATOMIC ENERGY AGENCY.</strong> The Radiological Accident in Goiânia. Vienna: IAEA, 1988. IAEA Safety Series No. 87. Disponível em: iaea.org/publications/3033</div>
     </li>
-    <li class="ref-item">
+    <li class="ref-item reveal d2">
       <span class="ref-num">[02]</span>
       <div class="ref-txt"><strong>COMISSÃO NACIONAL DE ENERGIA NUCLEAR (CNEN).</strong> Acidente Radiológico de Goiânia: aspectos históricos, médicos e de proteção radiológica. Brasília: CNEN, 1997.</div>
     </li>
-    <li class="ref-item">
+    <li class="ref-item reveal d3">
       <span class="ref-num">[03]</span>
       <div class="ref-txt"><strong>BRANDÃO-MELLO, C.E.; OLIVEIRA, A.R.</strong> Medical Aspects of the Goiânia Accident. <em>Health Physics</em>, v. 60, n. 1, p. 12–20, 1991.</div>
     </li>
-    <li class="ref-item">
+    <li class="ref-item reveal d4">
       <span class="ref-num">[04]</span>
       <div class="ref-txt"><strong>WORLD HEALTH ORGANIZATION.</strong> Health Effects of the Chernobyl Accident and Special Health Care Programmes. WHO Press, 2006. (Cap. 11: Radiological Accidents — Goiânia case study)</div>
     </li>
-    <li class="ref-item">
+    <li class="ref-item reveal d5">
       <span class="ref-num">[05]</span>
       <div class="ref-txt"><strong>MINISTÉRIO DA SAÚDE DO BRASIL / FUNASA.</strong> Acidente com Césio-137 em Goiânia: relatório técnico. Brasília, 1987. Série B: Textos Básicos de Saúde.</div>
     </li>
-    <li class="ref-item">
+    <li class="ref-item reveal d6">
       <span class="ref-num">[06]</span>
       <div class="ref-txt"><strong>FARIA, E.A.; AMARAL, E.C.S.</strong> The Goiânia Accident: Lessons Learned for Emergency Preparedness. <em>Radiation Protection Dosimetry</em>, v. 162, n. 1–2, p. 21–27, 2014.</div>
     </li>
@@ -1216,5 +1481,199 @@
 </div>
 </div>
 
+<!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+<script>
+/* ──────────────────────────────────────────────────────
+   1. PARTICLE CANVAS
+────────────────────────────────────────────────────── */
+(function () {
+  const canvas = document.getElementById('particle-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x = rand(0, W);
+      this.y = init ? rand(0, H) : rand(-20, H * 0.5);
+      this.r = rand(0.6, 1.8);
+      this.vx = rand(-0.18, 0.18);
+      this.vy = rand(-0.14, -0.5);
+      this.a  = rand(0.12, 0.55);
+      this.blue = Math.random() > 0.4;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.y < -10 || this.x < -10 || this.x > W + 10) this.reset(false);
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = this.blue
+        ? `rgba(0,194,255,${this.a})`
+        : `rgba(100,230,255,${this.a * 0.7})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 90; i++) particles.push(new Particle());
+
+  function drawConnections() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 90) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(0,194,255,${0.06 * (1 - d / 90)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    drawConnections();
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ──────────────────────────────────────────────────────
+   2. PARALLAX (hero elements on scroll)
+────────────────────────────────────────────────────── */
+const heroCity   = document.querySelector('.hero-city');
+const heroRings  = document.querySelector('.hero-rings');
+const heroInner  = document.querySelector('.hero-inner');
+const srcGlow    = document.querySelector('.src-glow');
+
+function updateParallax() {
+  const y = window.scrollY;
+  if (heroCity)  heroCity.style.transform  = `translateY(${y * 0.28}px)`;
+  if (heroRings) heroRings.style.transform = `translate(-50%, calc(-48% + ${y * 0.18}px))`;
+  if (heroInner) heroInner.style.transform = `translateY(${y * 0.12}px)`;
+  if (srcGlow) {
+    srcGlow.style.transform = `translate(-50%, calc(-50% + ${y * 0.1}px))`;
+  }
+}
+
+/* ──────────────────────────────────────────────────────
+   3. REVEAL ON SCROLL  (IntersectionObserver)
+────────────────────────────────────────────────────── */
+const revealClasses = ['.reveal', '.reveal-left', '.reveal-right', '.reveal-scale'];
+const revealEls = document.querySelectorAll(revealClasses.join(','));
+
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ──────────────────────────────────────────────────────
+   4. TIMELINE — progressive rail + staggered items
+────────────────────────────────────────────────────── */
+const tlRailFill = document.getElementById('tl-rail-fill');
+const tlItems    = document.querySelectorAll('.tl-item');
+let tlDone = false;
+
+const tlObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !tlDone) {
+      tlDone = true;
+      tlItems.forEach((item, i) => {
+        setTimeout(() => {
+          item.classList.add('tl-visible');
+          if (tlRailFill) {
+            tlRailFill.style.width = ((i + 1) / tlItems.length * 100) + '%';
+          }
+        }, i * 200);
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+const tlTrack = document.querySelector('.tl-track');
+if (tlTrack) tlObs.observe(tlTrack);
+
+/* ──────────────────────────────────────────────────────
+   5. ANIMATED BAR FILLS
+────────────────────────────────────────────────────── */
+const barFills = document.querySelectorAll('.bar-fill');
+barFills.forEach(bar => {
+  const w = bar.getAttribute('data-w');
+  if (w) {
+    bar.style.setProperty('--bar-w', w);
+  }
+});
+
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar-fill').forEach((bar, i) => {
+        setTimeout(() => bar.classList.add('bar-animated'), i * 120);
+      });
+      barObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const ctBars = document.querySelector('.ct-bars');
+if (ctBars) barObs.observe(ctBars);
+
+/* ──────────────────────────────────────────────────────
+   6. 3-D TILT on hover (mouse move)
+────────────────────────────────────────────────────── */
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const cx = r.left + r.width  / 2;
+    const cy = r.top  + r.height / 2;
+    const dx = (e.clientX - cx) / (r.width  / 2);
+    const dy = (e.clientY - cy) / (r.height / 2);
+    card.style.transform = `perspective(700px) rotateY(${dx * 7}deg) rotateX(${-dy * 7}deg) scale(1.03)`;
+    card.style.boxShadow = `${-dx * 8}px ${-dy * 8}px 30px rgba(0,120,220,.18)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.boxShadow = '';
+  });
+});
+
+/* ──────────────────────────────────────────────────────
+   7. NAV SCROLL DETECTION
+────────────────────────────────────────────────────── */
+const navEl = document.querySelector('nav');
+function onScroll() {
+  updateParallax();
+  if (navEl) navEl.style.background =
+    window.scrollY > 80
+      ? 'rgba(8,12,20,0.97)'
+      : 'rgba(8,12,20,0.94)';
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+</script>
 </body>
 </html>
